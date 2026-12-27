@@ -8,7 +8,7 @@
   <title>文章 · Xiaotang27</title>
   <link rel="icon" type="image/webp" href="xiaotang27-logo.webp" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <link rel="stylesheet" href="assets/site.css?v=6" />
   <script src="assets/theme.js?v=2"></script>
 </head>
 <body class="post-page">
@@ -109,7 +109,7 @@
         if (na) na.setAttribute('aria-current', 'page');
       }
 
-      /* 按新版字号尺度，短标题桌面端上限 100px；真实文章长短不一，按实际宽度自动求字号：
+      /* 按新版字号尺度，短标题桌面端上限 88px；真实文章长短不一，按实际宽度自动求字号：
          先找能单行放下标题的最大字号；若日期等信息还能并列就并排，
          否则让信息自然换到下一行，而不是把标题硬缩得很小。
          只有极长标题在最小字号下仍放不下时，才允许标题自然换行。 */
@@ -119,8 +119,8 @@
         var meta = head.querySelector('.article-meta');
         var vw = window.innerWidth || 1920;
         var unit = vw > 1100 ? Math.min(vw / 1920, 1) : (vw > 640 ? 0.64 : 0.48);
-        var max = Math.round(100 * unit);
-        var min = Math.max(vw > 1100 ? 30 : 24, Math.round(34 * unit));
+        var max = Math.round(88 * unit);
+        var min = Math.max(vw > 1100 ? 30 : 23, Math.round(30 * unit));
         var available = head.clientWidth;
         var gap = parseFloat(window.getComputedStyle(head).columnGap) || 0;
         var metaWidth = meta.getBoundingClientRect().width;

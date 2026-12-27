@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="页面不存在 - Xiaotang27" />
-  <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#262a2d" />
   <title>404 · 页面不存在 · Xiaotang27</title>
   <link rel="icon" type="image/webp" href="xiaotang27-logo.webp" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/site.css?v=1" />
-  <script src="assets/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/theme.js?v=2"></script>
 </head>
 <body class="page-404">
   <header class="masthead">
     <div class="masthead-in">
-      <a class="brand" href="index.html">
-        <img class="brand-mark" src="assets/xiaotang27-logo.webp" alt="" width="26" height="26" />
-        <span class="brand-name">Xiaotang27</span>
+      <a class="brand" href="index.html" aria-label="Xiaotang27 · 首页">
+        <img class="brand-mark" src="assets/xiaotang27-mark.png" alt="" width="47" height="47" />
       </a>
       <nav class="nav" aria-label="站点导航">
-        <a href="index.html">主页</a>
+        <a href="index.html">首页</a>
         <a href="blog.html">文章</a>
         <a href="friends.html">友链</a>
         <a href="post.html?post=about">关于</a>
@@ -29,9 +27,9 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="nf-shell">
     <div class="nf">
-      <p class="eyebrow">Error / 404</p>
+      <p class="nf-eyebrow">Error / 404</p>
       <h1 class="sr-only">页面不存在</h1>
       <p class="nf-code" aria-hidden="true">4<span>0</span>4</p>
       <p class="nf-desc">已观测到棍木。</p>
@@ -45,15 +43,13 @@
 
   <footer class="site-foot">
     <div class="foot-in">
-      <p>© <span id="year">2026</span> Xiaotang27 · 保留所有权利 · <a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener">萌ICP备20265735号</a></p>
+      <p class="foot-copy">©2022-2027 Xiaotang27. All rights reserved. 本站包含有AI生成的代码。</p>
+      <p class="foot-icp"><a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener noreferrer">萌ICP备20265735号</a></p>
     </div>
   </footer>
 
-  <script>
-    var yEl = document.getElementById('year');
-    if (yEl) yEl.textContent = new Date().getFullYear();
-  </script>
   <script src="assets/backtop.js?v=1"></script>
-  <script src="assets/search.js?v=1"></script>
+  <script src="assets/transitions.js?v=1"></script>
+  <script src="assets/search.js?v=3"></script>
 </body>
 </html>

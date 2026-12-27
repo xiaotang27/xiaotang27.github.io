@@ -1,10 +1,11 @@
-/* 外观切换：浅色 / 深色 / 跟随系统。
+/* 外观切换：浅色 / 深色 / 跟随系统，默认深色。
    在 <head> 里同步执行，先把 data-theme 定下来，避免首屏闪一下。
    按钮在 DOM 就绪后注入顶栏右侧，选择存在 localStorage。 */
 (function () {
   var STORE = 'x27-theme';
   var root = document.documentElement;
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  root.classList.add('js');
 
   var ICONS = {
     light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>',
@@ -16,8 +17,8 @@
   function getChoice() {
     try {
       var v = localStorage.getItem(STORE);
-      return (v === 'light' || v === 'dark' || v === 'system') ? v : 'system';
-    } catch (e) { return 'system'; }
+      return (v === 'light' || v === 'dark' || v === 'system') ? v : 'dark';
+    } catch (e) { return 'dark'; }
   }
   function setChoice(v) {
     try { localStorage.setItem(STORE, v); } catch (e) {}
@@ -31,7 +32,10 @@
 
   function apply() {
     var c = getChoice();
-    root.setAttribute('data-theme', isDark(c) ? 'dark' : 'light');
+    var dark = isDark(c);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#262a2d' : '#f1f3f2');
     var btn = document.getElementById('themeBtn');
     if (btn) {
       btn.innerHTML = ICONS[c];

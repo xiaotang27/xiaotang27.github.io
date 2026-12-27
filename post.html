@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Xiaotang27 的文章。" />
-  <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#262a2d" />
   <title>文章 · Xiaotang27</title>
   <link rel="icon" type="image/webp" href="xiaotang27-logo.webp" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/site.css?v=1" />
-  <script src="assets/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/theme.js?v=2"></script>
 </head>
-<body>
+<body class="post-page">
   <header class="masthead">
     <div class="masthead-in">
-      <a class="brand" href="index.html">
-        <img class="brand-mark" src="assets/xiaotang27-logo.webp" alt="" width="26" height="26" />
-        <span class="brand-name">Xiaotang27</span>
+      <a class="brand" href="index.html" aria-label="Xiaotang27 · 首页">
+        <img class="brand-mark" src="assets/xiaotang27-mark.png" alt="" width="47" height="47" />
       </a>
       <nav class="nav" aria-label="站点导航">
-        <a href="index.html">主页</a>
-        <a href="blog.html">文章</a>
+        <a href="index.html">首页</a>
+        <a href="blog.html" id="navArticles">文章</a>
         <a href="friends.html">友链</a>
         <a href="post.html?post=about" id="navAbout">关于</a>
       </nav>
@@ -29,57 +27,71 @@
     </div>
   </header>
 
-  <main class="article-wrap">
-    <p class="crumbs"><a href="blog.html">文章</a><span class="slash">/</span><span class="here" id="crumb">正文</span></p>
-
-    <p class="status" id="status">正在读取文章…</p>
-    <noscript><p class="status">文章正文需要 JavaScript 才能读取。</p></noscript>
+  <main class="article-page">
+    <p class="status article-status" id="status">正在读取文章…</p>
+    <noscript><p class="status article-status">文章正文需要 JavaScript 才能读取。</p></noscript>
 
     <div id="wrap" hidden>
-      <header class="article-head">
-        <h1 class="article-title" id="title"></h1>
-        <div class="article-meta">
-          <span id="date"></span>
-          <span id="words"></span>
-          <span id="readTime"></span>
-          <span class="tags" id="tags"></span>
+      <section class="article-hero" aria-labelledby="title">
+        <div class="article-cover" id="cover" aria-hidden="true" hidden></div>
+        <div class="article-shell article-hero-in">
+          <header class="article-head">
+            <h1 class="article-title" id="title"></h1>
+            <div class="article-meta">
+              <span class="meta-date" id="date"></span>
+              <span class="meta-detail" id="words"></span>
+              <span class="meta-detail" id="readTime"></span>
+              <span class="meta-tags tags" id="tags"></span>
+            </div>
+          </header>
         </div>
-      </header>
+      </section>
 
-      <div class="article-cover" id="cover" hidden></div>
+      <div class="article-shell article-layout">
+        <div class="article-main">
+          <article class="prose" id="content"></article>
+          <nav class="pager" id="pager" aria-label="上一篇与下一篇" hidden></nav>
+        </div>
 
-      <article class="prose" id="content"></article>
-
-      <div class="end-mark" aria-hidden="true"></div>
-      <nav class="pager" id="pager" aria-label="上一篇与下一篇" hidden></nav>
+        <aside class="more-articles" aria-labelledby="moreTitle">
+          <div class="rule-head">
+            <h2 class="side-heading" id="moreTitle">更多文章</h2>
+          </div>
+          <ol class="more-list" id="moreList"></ol>
+        </aside>
+      </div>
     </div>
   </main>
 
   <footer class="site-foot">
     <div class="foot-in">
-      <p>© <span id="year">2026</span> Xiaotang27 · 保留所有权利 · <a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener">萌ICP备20265735号</a></p>
+      <p class="foot-copy">©2022-2027 Xiaotang27. All rights reserved. 本站包含有AI生成的代码。</p>
+      <p class="foot-icp"><a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener noreferrer">萌ICP备20265735号</a></p>
     </div>
   </footer>
 
   <script src="assets/markdown.js?v=1"></script>
   <script>
     (function () {
+      var ARROW = '<svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var params = new URLSearchParams(location.search);
       var slug = params.get('post');
       var statusEl = document.getElementById('status');
+      var titleEl = document.getElementById('title');
+      var fitTimer = null;
 
       function esc(s) {
         return String(s == null ? '' : s)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-      function dotted(d) { return String(d || '').replace(/-/g, '.'); }
       function lastModifiedDate(res) {
         var lm = res && res.headers && res.headers.get('Last-Modified');
         if (!lm) return '';
         var d = new Date(lm);
         return isNaN(d) ? '' : d.toISOString().slice(0, 10);
       }
+      function compactWords(n) { return formatWords(n).replace(/\s+/g, ''); }
 
       function fail(msg) {
         statusEl.innerHTML = '没有找到这篇文章。' + (msg ? '（' + esc(msg) + '）' : '') +
@@ -92,6 +104,89 @@
       if (slug === 'about') {
         var ab = document.getElementById('navAbout');
         if (ab) ab.setAttribute('aria-current', 'page');
+      } else {
+        var na = document.getElementById('navArticles');
+        if (na) na.setAttribute('aria-current', 'page');
+      }
+
+      /* 按新版字号尺度，短标题桌面端上限 100px；真实文章长短不一，按实际宽度自动求字号：
+         先找能单行放下标题的最大字号；若日期等信息还能并列就并排，
+         否则让信息自然换到下一行，而不是把标题硬缩得很小。
+         只有极长标题在最小字号下仍放不下时，才允许标题自然换行。 */
+      function fitArticleTitle() {
+        if (!titleEl || !titleEl.textContent || document.getElementById('wrap').hidden) return;
+        var head = titleEl.closest('.article-head');
+        var meta = head.querySelector('.article-meta');
+        var vw = window.innerWidth || 1920;
+        var unit = vw > 1100 ? Math.min(vw / 1920, 1) : (vw > 640 ? 0.64 : 0.48);
+        var max = Math.round(100 * unit);
+        var min = Math.max(vw > 1100 ? 30 : 24, Math.round(34 * unit));
+        var available = head.clientWidth;
+        var gap = parseFloat(window.getComputedStyle(head).columnGap) || 0;
+        var metaWidth = meta.getBoundingClientRect().width;
+
+        titleEl.style.whiteSpace = 'nowrap';
+        titleEl.style.maxWidth = 'none';
+        titleEl.style.flex = '0 0 auto';
+
+        function widthAt(size) {
+          titleEl.style.fontSize = size + 'px';
+          return titleEl.getBoundingClientRect().width;
+        }
+
+        var size = 0;
+        var titleWidth = 0;
+        for (var s = max; s >= min; s--) {
+          if (widthAt(s) <= available + 0.5) { size = s; break; }
+        }
+
+        if (!size) {
+          size = min;
+          titleWidth = widthAt(size);
+        } else {
+          var alone = size;
+          var inlineMin = Math.max(min, Math.ceil(alone * 0.7));
+          var inlineSize = 0;
+          for (var t = alone; t >= inlineMin; t--) {
+            if (widthAt(t) + gap + metaWidth <= available + 0.5) { inlineSize = t; break; }
+          }
+          size = inlineSize || alone;
+          titleWidth = widthAt(size);
+        }
+
+        if (titleWidth > available + 0.5) {
+          titleEl.style.whiteSpace = 'normal';
+          titleEl.style.maxWidth = '100%';
+          titleEl.style.flex = '0 1 auto';
+        }
+      }
+
+      function requestFit() {
+        if (fitTimer) clearTimeout(fitTimer);
+        fitTimer = setTimeout(fitArticleTitle, 100);
+      }
+      window.addEventListener('resize', requestFit);
+
+      function buildMeta(p) {
+        var tags = (p.tags || []).map(function (t) { return '#' + esc(t); }).join(' ');
+        return '约' + esc(compactWords(p.words || 0)) + ' / ' + (p.readMin || 1) + '分钟' + (tags ? ' / ' + tags : '');
+      }
+
+      function renderMore(list) {
+        document.getElementById('moreList').innerHTML = list.map(function (p) {
+          return '<li class="more-item">' +
+            '<a href="post.html?post=' + encodeURIComponent(p.slug) + '">' +
+              '<span class="entry-body">' +
+                '<span class="entry-headline">' +
+                  '<span class="entry-title">' + esc(p.title || p.slug) + '</span>' +
+                  (p.date ? '<time class="entry-date" datetime="' + esc(p.date) + '">' + esc(p.date) + '</time>' : '') +
+                '</span>' +
+                '<span class="entry-meta">' + buildMeta(p) + '</span>' +
+              '</span>' +
+              '<span class="entry-arrow" aria-hidden="true">' + ARROW + '</span>' +
+            '</a>' +
+          '</li>';
+        }).join('');
       }
 
       Promise.all([
@@ -118,19 +213,19 @@
         var mins = readMinutes(words);
         var date = (meta && meta.date) || lastMod;
 
-        document.getElementById('title').textContent = title;
-        document.getElementById('crumb').textContent = title;
-        document.getElementById('date').textContent = date ? '发布于 ' + dotted(date) : '日期未知';
-        document.getElementById('words').textContent = '约 ' + formatWords(words);
-        document.getElementById('readTime').textContent = '约 ' + mins + ' 分钟读完';
+        titleEl.textContent = title;
+        document.getElementById('date').textContent = date || '日期未知';
+        document.getElementById('words').textContent = '约' + compactWords(words);
+        document.getElementById('readTime').textContent = mins + '分钟';
         document.getElementById('tags').innerHTML = ((meta && meta.tags) || []).map(function (t) {
-          return '<span class="tag">' + esc(t) + '</span>';
+          return '<span class="tag">#' + esc(t) + '</span>';
         }).join('');
 
         if (meta && meta.cover) {
           var coverEl = document.getElementById('cover');
-          coverEl.innerHTML = '<img src="' + esc(meta.cover) + '" alt="' + esc(title) + '" />';
+          coverEl.innerHTML = '<img src="' + esc(meta.cover) + '" alt="" />';
           coverEl.hidden = false;
+          document.body.classList.add('has-cover');
         }
 
         document.getElementById('content').innerHTML = renderMarkdown(md);
@@ -162,18 +257,38 @@
           }
         }
 
-        statusEl.style.display = 'none';
-        document.getElementById('wrap').hidden = false;
+        /* 右栏“更多文章”：最新三篇其它文章，不改变文章数据 */
+        var moreItems = ordered.filter(function (p) { return p.slug !== slug; }).slice(0, 3);
+        return Promise.all(moreItems.map(function (p) {
+          return fetch('posts/' + encodeURIComponent(p.slug) + '.md')
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.text();
+            })
+            .then(function (text) {
+              var body = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').replace(/^#\s+[^\n]*\n?/, '');
+              p.words = countWords(body);
+              p.readMin = readMinutes(p.words);
+              return p;
+            })
+            .catch(function () { p.words = 0; p.readMin = 1; return p; });
+        })).then(function (ready) {
+          renderMore(ready);
+          document.getElementById('status').style.display = 'none';
+          document.getElementById('wrap').hidden = false;
+          window.requestAnimationFrame(function () {
+            fitArticleTitle();
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitArticleTitle);
+          });
+        });
       }).catch(function (err) {
         fail(err.message);
       });
-
-      var yEl = document.getElementById('year');
-      if (yEl) yEl.textContent = new Date().getFullYear();
     })();
   </script>
 
   <script src="assets/backtop.js?v=1"></script>
-  <script src="assets/search.js?v=1"></script>
+  <script src="assets/transitions.js?v=1"></script>
+  <script src="assets/search.js?v=3"></script>
 </body>
 </html>

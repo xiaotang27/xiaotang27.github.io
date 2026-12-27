@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Xiaotang27 的文章索引：按年月归档，可搜索正文、按标签或月份筛选。" />
-  <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#262a2d" />
   <title>文章 · Xiaotang27</title>
   <link rel="icon" type="image/webp" href="xiaotang27-logo.webp" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/site.css?v=1" />
-  <script src="assets/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/theme.js?v=2"></script>
 </head>
-<body>
+<body class="blog-page">
   <header class="masthead">
     <div class="masthead-in">
-      <a class="brand" href="index.html">
-        <img class="brand-mark" src="assets/xiaotang27-logo.webp" alt="" width="26" height="26" />
-        <span class="brand-name">Xiaotang27</span>
+      <a class="brand" href="index.html" aria-label="Xiaotang27 · 首页">
+        <img class="brand-mark" src="assets/xiaotang27-mark.png" alt="" width="47" height="47" />
       </a>
       <nav class="nav" aria-label="站点导航">
-        <a href="index.html">主页</a>
+        <a href="index.html">首页</a>
         <a href="blog.html" aria-current="page">文章</a>
         <a href="friends.html">友链</a>
         <a href="post.html?post=about">关于</a>
@@ -29,59 +27,61 @@
     </div>
   </header>
 
-  <main class="wrap page">
-    <header class="page-head">
-      <p class="eyebrow">Index / <span id="yearRange">—</span></p>
-      <h1 class="page-title">文章</h1>
-      <p class="page-deck">按年月归档。可以搜正文，也可以按标签或月份筛。</p>
-    </header>
-
-    <div class="index-search">
-      <div class="search-field">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input id="searchInput" type="search" placeholder="搜索标题或正文…" autocomplete="off" aria-label="搜索文章" />
-        <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
-      </div>
-      <p class="search-meta" id="searchMeta" hidden></p>
-    </div>
-
-    <div class="index-layout">
-      <aside class="side" aria-label="筛选">
-        <section class="side-block">
-          <h2 class="side-title">标签</h2>
-          <div class="tag-list" id="tagList"></div>
-          <p class="tag-hint">点一下筛选，再点取消。</p>
-        </section>
-        <section class="side-block">
-          <h2 class="side-title">月份</h2>
-          <div class="select-wrap">
-            <select id="monthSelect" class="select">
-              <option value="">全部月份</option>
-            </select>
-          </div>
-        </section>
-        <section class="side-block">
-          <p class="side-note">共 <b id="totalCount">—</b> 篇<br /><b id="firstDate">—</b> 起，最近 <b id="lastDate">—</b>。</p>
-        </section>
-      </aside>
-
+  <main class="page blog-page">
+    <div class="index-layout content-grid">
       <div class="index-main">
+        <header class="index-head">
+          <h1 class="index-title">全部文章</h1>
+          <span class="index-mode" id="filterMode" hidden>按标签</span>
+        </header>
+
         <p class="status" id="status">正在读取文章…</p>
         <noscript><p class="status">文章列表需要 JavaScript 才能读取。</p></noscript>
         <div id="groups"></div>
       </div>
+
+      <aside class="side" aria-label="搜索与筛选">
+        <div class="index-search">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.4-4.4"/></svg>
+            </span>
+            <input id="searchInput" type="search" placeholder="搜索......" autocomplete="off" aria-label="搜索标题或正文" />
+            <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+          </div>
+          <p class="search-meta" id="searchMeta" hidden></p>
+        </div>
+
+        <section class="filter-block tag-filter" id="tagFilter" aria-labelledby="tagFilterTitle">
+          <h2 class="filter-title" id="tagFilterTitle">按标签搜索</h2>
+          <div class="tag-list" id="tagList"></div>
+        </section>
+
+        <section class="filter-block time-filter" aria-labelledby="timeFilterTitle">
+          <h2 class="filter-title" id="timeFilterTitle">按时间搜索</h2>
+          <div class="select-wrap">
+            <select id="monthSelect" class="select" aria-label="按月份筛选">
+              <option value="">全部月份</option>
+            </select>
+          </div>
+        </section>
+      </aside>
     </div>
   </main>
 
   <footer class="site-foot">
     <div class="foot-in">
-      <p>© <span id="year">2026</span> Xiaotang27 · 保留所有权利 · <a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener">萌ICP备20265735号</a></p>
+      <p class="foot-copy">©2022-2027 Xiaotang27. All rights reserved. 本站包含有AI生成的代码。</p>
+      <p class="foot-icp"><a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener noreferrer">萌ICP备20265735号</a></p>
     </div>
   </footer>
 
   <script src="assets/markdown.js?v=1"></script>
   <script>
     (function () {
+      var ARROW = '<svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
       var posts = [];
       var activeTag = null;
       var activeMonth = '';
@@ -93,7 +93,6 @@
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
       function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-      function dotted(d) { return String(d || '').replace(/-/g, '.'); }
       function lastModifiedDate(res) {
         var lm = res && res.headers && res.headers.get('Last-Modified');
         if (!lm) return '';
@@ -101,6 +100,13 @@
         return isNaN(d) ? '' : d.toISOString().slice(0, 10);
       }
       function ym(p) { return (p.date || '').slice(0, 7); }
+      function compactWords(n) { return formatWords(n).replace(/\s+/g, ''); }
+      function monthLabel(key) {
+        if (key === '未知时间') return key;
+        var bits = key.split('-');
+        var idx = parseInt(bits[1], 10) - 1;
+        return bits[0] + ' · ' + (MONTHS[idx] || bits[1]);
+      }
 
       function plainText(md) {
         return String(md || '')
@@ -158,11 +164,12 @@
                     md = md.replace(/^#\s+[^\n]*\n?/, '');
                     p.date = p.date || d;
                     p.words = countWords(md);
+                    p.readMin = readMinutes(p.words);
                     p.plain = plainText(md);
                     return p;
                   });
                 })
-                .catch(function () { p.words = 0; p.plain = ''; return p; });
+                .catch(function () { p.words = 0; p.readMin = 1; p.plain = ''; return p; });
             }));
           })
           .then(function () {
@@ -170,22 +177,6 @@
               return String(b.date || '').localeCompare(String(a.date || ''));
             });
           });
-      }
-
-      function renderSummary() {
-        var dates = posts.map(function (p) { return p.date; }).filter(Boolean).sort();
-        var yearRange = document.getElementById('yearRange');
-        var total = document.getElementById('totalCount');
-        if (dates.length) {
-          var minY = dates[0].slice(0, 4);
-          var maxY = dates[dates.length - 1].slice(0, 4);
-          yearRange.textContent = minY === maxY ? minY : minY + '—' + maxY;
-          document.getElementById('firstDate').textContent = dotted(dates[0]);
-          document.getElementById('lastDate').textContent = dotted(dates[dates.length - 1]);
-        } else {
-          yearRange.textContent = '文章索引';
-        }
-        if (total) total.textContent = posts.length;
       }
 
       function renderTagList() {
@@ -199,13 +190,13 @@
         });
         order.sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
 
-        var html = '<button type="button" class="tag-row' + (!activeTag ? ' is-active' : '') + '" data-tag="">' +
-          '<span>全部</span><span class="leader"></span><span class="count">' + posts.length + '</span></button>';
-        html += order.map(function (t) {
-          return '<button type="button" class="tag-row' + (activeTag === t ? ' is-active' : '') + '" data-tag="' + esc(t) + '">' +
-            '<span>' + esc(t) + '</span><span class="leader"></span><span class="count">' + counts[t] + '</span></button>';
+        if (activeTag && order.indexOf(activeTag) === -1) activeTag = null;
+        var filter = document.getElementById('tagFilter');
+        filter.classList.toggle('has-active', !!activeTag);
+        document.getElementById('tagList').innerHTML = order.map(function (t) {
+          var on = activeTag === t;
+          return '<button type="button" class="tag-row' + (on ? ' is-active' : '') + '" data-tag="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t) + '</button>';
         }).join('');
-        document.getElementById('tagList').innerHTML = html;
       }
 
       function renderTimeSelect() {
@@ -213,11 +204,18 @@
         posts.forEach(function (p) { if (ym(p)) keys[ym(p)] = true; });
         var months = Object.keys(keys).sort(function (a, b) { return b.localeCompare(a); });
         var html = '<option value="">全部月份</option>' + months.map(function (m) {
-          return '<option value="' + m + '"' + (activeMonth === m ? ' selected' : '') + '>' + m.replace('-', '.') + '</option>';
+          return '<option value="' + m + '">' + m.replace('-', '.') + '</option>';
         }).join('');
         var sel = document.getElementById('monthSelect');
         sel.innerHTML = html;
         sel.value = activeMonth;
+      }
+
+      function syncMode() {
+        var label = activeTag ? '按标签' : (activeMonth ? '按时间' : (query.trim() ? '搜索' : ''));
+        var mode = document.getElementById('filterMode');
+        mode.textContent = label;
+        mode.hidden = !label;
       }
 
       function renderGroups() {
@@ -233,6 +231,7 @@
           list = list.filter(function (p) { return matchesQuery(p, ts); });
         }
 
+        syncMode();
         var meta = document.getElementById('searchMeta');
         if (ts.length) {
           meta.hidden = false;
@@ -255,39 +254,36 @@
         }
 
         box.innerHTML = keys.map(function (k) {
-          var cards = groups[k].map(function (p) {
-            var tags = (p.tags || []).map(function (t) {
-              return '<span class="tag">' + esc(t) + '</span>';
-            }).join('');
+          var rows = groups[k].map(function (p) {
+            var tags = (p.tags || []).map(function (t) { return '#' + esc(t); }).join(' ');
+            var metaLine = '约' + esc(compactWords(p.words)) + ' / ' + p.readMin + '分钟' + (tags ? ' / ' + tags : '');
 
-            var body = '';
+            var extra = '';
             if (ts.length) {
               var snip = snippetOf(p, ts);
-              if (snip) body = '<span class="arc-snippet">' + mark(snip, ts) + '</span>';
-              else if (p.desc) body = '<span class="arc-desc">' + mark(p.desc, ts) + '</span>';
-            } else if (p.desc) {
-              body = '<span class="arc-desc">' + esc(p.desc) + '</span>';
+              if (snip) extra = '<span class="arc-snippet">' + mark(snip, ts) + '</span>';
+              else if (p.desc) extra = '<span class="arc-desc">' + mark(p.desc, ts) + '</span>';
             }
 
-            var day = p.date ? p.date.slice(8, 10) : '—';
+            var titleHtml = ts.length ? mark(p.title || p.slug, ts) : esc(p.title || p.slug);
             return '<li class="arc">' +
               '<a href="post.html?post=' + encodeURIComponent(p.slug) + '">' +
-                '<span class="arc-date">' + esc(day) + '</span>' +
-                '<span class="arc-main">' +
-                  '<span class="arc-title">' + (ts.length ? mark(p.title || p.slug, ts) : esc(p.title || p.slug)) + '</span>' +
-                  body +
-                  (tags ? '<span class="arc-tags">' + tags + '</span>' : '') +
+                '<span class="entry-body">' +
+                  '<span class="entry-headline">' +
+                    '<span class="entry-title">' + titleHtml + '</span>' +
+                    (p.date ? '<time class="entry-date" datetime="' + esc(p.date) + '">' + esc(p.date) + '</time>' : '') +
+                  '</span>' +
+                  '<span class="entry-meta">' + metaLine + '</span>' +
+                  extra +
                 '</span>' +
-                '<span class="arc-arrow" aria-hidden="true">→</span>' +
+                '<span class="entry-arrow" aria-hidden="true">' + ARROW + '</span>' +
               '</a>' +
             '</li>';
           }).join('');
 
-          var label = k === '未知时间' ? k : k.replace('-', ' / ');
           return '<section class="month">' +
-            '<h2 class="month-head"><span class="month-label">' + esc(label) + '</span>' +
-            '<span class="month-line"></span><span class="month-count">' + groups[k].length + ' 篇</span></h2>' +
-            '<ul class="arc-list">' + cards + '</ul>' +
+            '<h2 class="month-head">' + esc(monthLabel(k)) + '</h2>' +
+            '<ul class="arc-list">' + rows + '</ul>' +
           '</section>';
         }).join('');
       }
@@ -332,7 +328,6 @@
       load()
         .then(function () {
           document.getElementById('status').style.display = 'none';
-          renderSummary();
           renderTagList();
           renderTimeSelect();
           renderGroups();
@@ -348,13 +343,11 @@
           st.textContent = '文章没读出来（' + err.message + '）。如果是本地直接打开的，请用本地服务器访问。';
           st.style.color = 'var(--accent)';
         });
-
-      var yEl = document.getElementById('year');
-      if (yEl) yEl.textContent = new Date().getFullYear();
     })();
   </script>
 
   <script src="assets/backtop.js?v=1"></script>
-  <script src="assets/search.js?v=1"></script>
+  <script src="assets/transitions.js?v=1"></script>
+  <script src="assets/search.js?v=3"></script>
 </body>
 </html>

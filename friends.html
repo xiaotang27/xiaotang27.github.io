@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Xiaotang27 的友情链接，以及交换友链的说明。" />
-  <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#262a2d" />
   <title>友链 · Xiaotang27</title>
   <link rel="icon" type="image/webp" href="xiaotang27-logo.webp" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/site.css?v=1" />
-  <script src="assets/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/theme.js?v=2"></script>
 </head>
-<body>
+<body class="friends-page">
   <header class="masthead">
     <div class="masthead-in">
-      <a class="brand" href="index.html">
-        <img class="brand-mark" src="assets/xiaotang27-logo.webp" alt="" width="26" height="26" />
-        <span class="brand-name">Xiaotang27</span>
+      <a class="brand" href="index.html" aria-label="Xiaotang27 · 首页">
+        <img class="brand-mark" src="assets/xiaotang27-mark.png" alt="" width="47" height="47" />
       </a>
       <nav class="nav" aria-label="站点导航">
-        <a href="index.html">主页</a>
+        <a href="index.html">首页</a>
         <a href="blog.html">文章</a>
         <a href="friends.html" aria-current="page">友链</a>
         <a href="post.html?post=about">关于</a>
@@ -29,46 +27,63 @@
     </div>
   </header>
 
-  <main class="wrap page">
-    <header class="page-head">
-      <p class="eyebrow">Links / <span id="linkCount">—</span></p>
-      <h1 class="page-title">友链</h1>
-      <p class="page-deck">欢迎来换。</p>
-    </header>
+  <main class="page friends-page">
+    <div class="friends-grid">
+      <section class="friends-main" aria-labelledby="friendsTitle">
+        <div class="rule-head">
+          <h1 class="display-title" id="friendsTitle">友情链接</h1>
+        </div>
+        <ul class="links-list" id="friends"></ul>
+        <noscript><p class="status">友链列表需要 JavaScript 才能显示。</p></noscript>
+      </section>
 
-    <ul class="links-list" id="friends"></ul>
-    <noscript><p class="status">友链列表需要 JavaScript 才能显示。</p></noscript>
+      <aside class="exchange friends-side" aria-labelledby="exchangeTitle">
+        <div class="rule-head">
+          <h2 class="side-heading" id="exchangeTitle">申请友链</h2>
+        </div>
 
-    <section class="exchange">
-      <h2>换友链</h2>
-      <ol class="rules">
-        <li>把站点名称、logo 和一句话描述发到 <a href="mailto:mttang27@gmail.com">mttang27@gmail.com</a>，看到就会处理。</li>
-        <li>请先在贵站加上本站友链。</li>
-        <li>网站要能正常访问，不夹带违反法律法规或敏感、不良的内容。</li>
-        <li>如果网站打不开、不符合要求，或者删掉了本站友链，这边也会把贵站撤下。</li>
-      </ol>
+        <ol class="rules">
+          <li>把站点名称、logo 和一句话描述发到 <a href="mailto:mttang27@gmail.com">mttang27@gmail.com</a>，看到就会处理。</li>
+          <li>请先在贵站加上本站友链。</li>
+          <li>网站要能正常访问，不夹带违反法律法规或敏感、不良的内容。</li>
+          <li>如果网站打不开、不符合要求，或者删掉了本站友链，这边也会把贵站撤下。</li>
+        </ol>
 
-      <dl class="site-info">
-        <dt>站点</dt>
-        <dd>Xiaotang27</dd>
-        <dt>地址</dt>
-        <dd><a href="https://xiaotang27.top">https://xiaotang27.top</a></dd>
-        <dt>Logo</dt>
-        <dd><a href="https://xiaotang27.top/xiaotang27-logo.webp">xiaotang27-logo.webp</a></dd>
-        <dt>描述</dt>
-        <dd>丢掉幻想，准备斗争。</dd>
-      </dl>
-    </section>
+        <section class="site-info-card" aria-labelledby="siteInfoTitle">
+          <p class="site-info-title" id="siteInfoTitle">本站信息</p>
+          <dl class="site-info">
+            <div class="site-info-row">
+              <dt>名称</dt>
+              <dd>Xiaotang27</dd>
+            </div>
+            <div class="site-info-row">
+              <dt>链接</dt>
+              <dd><a href="https://xiaotang27.top">www.xiaotang27.top</a></dd>
+            </div>
+            <div class="site-info-row">
+              <dt>头像</dt>
+              <dd><a href="https://xiaotang27.top/xiaotang27-logo.webp">xiaotang27-logo.webp</a></dd>
+            </div>
+            <div class="site-info-row">
+              <dt>描述</dt>
+              <dd>丢掉幻想，准备斗争。</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-foot">
     <div class="foot-in">
-      <p>© <span id="year">2026</span> Xiaotang27 · 保留所有权利 · <a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener">萌ICP备20265735号</a></p>
+      <p class="foot-copy">©2022-2027 Xiaotang27. All rights reserved. 本站包含有AI生成的代码。</p>
+      <p class="foot-icp"><a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener noreferrer">萌ICP备20265735号</a></p>
     </div>
   </footer>
 
   <script>
     (function () {
+      var ARROW = '<svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var FRIENDS = [
         { name: 'MisakaAkio', slogan: '不努力就只能听到别人的好消息', url: 'https://www.akio.top/', avatar: 'https://webstatic.blueakio.com/dynamic/user/NiuBoss123.jpg' },
         { name: 'MTRBBS', slogan: '我的世界铁路中文论坛', url: 'https://www.mtrbbs.top', avatar: '' },
@@ -94,20 +109,17 @@
               '<span class="f-name">' + esc(f.name) + '</span>' +
               (f.slogan ? '<span class="f-slogan">' + esc(f.slogan) + '</span>' : '') +
             '</span>' +
-            '<span class="f-arrow" aria-hidden="true">↗</span>' +
+            '<span class="f-arrow" aria-hidden="true">' + ARROW + '</span>' +
           '</a>' +
         '</li>';
       }).join('');
 
       document.getElementById('friends').innerHTML = html || '<li class="empty">还没有友链。</li>';
-      document.getElementById('linkCount').textContent = String(FRIENDS.length).padStart(2, '0');
-
-      var yEl = document.getElementById('year');
-      if (yEl) yEl.textContent = new Date().getFullYear();
     })();
   </script>
 
   <script src="assets/backtop.js?v=1"></script>
-  <script src="assets/search.js?v=1"></script>
+  <script src="assets/transitions.js?v=1"></script>
+  <script src="assets/search.js?v=3"></script>
 </body>
 </html>

@@ -72,7 +72,9 @@
     function go(q) {
       q = String(q || '').trim();
       if (!q) return;
-      location.href = 'blog.html?q=' + encodeURIComponent(q);
+      var url = 'blog.html?q=' + encodeURIComponent(q);
+      if (window.x27Navigate) window.x27Navigate(url);
+      else location.href = url;
     }
 
     btn.addEventListener('click', function (e) {

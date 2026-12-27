@@ -1,26 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Xiaotang27 的个人网站。写点东西，做点东西。丢掉幻想，准备斗争。" />
-  <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#262a2d" />
   <title>Xiaotang27 · 个人网站</title>
   <link rel="icon" type="image/webp" href="xiaotang27-logo.webp" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <link rel="stylesheet" href="assets/site.css?v=1" />
-  <script src="assets/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3" />
+  <script src="assets/theme.js?v=2"></script>
 </head>
-<body>
+<body class="home-page">
   <header class="masthead">
     <div class="masthead-in">
-      <a class="brand" href="index.html">
-        <img class="brand-mark" src="assets/xiaotang27-logo.webp" alt="" width="26" height="26" />
-        <span class="brand-name">Xiaotang27</span>
+      <a class="brand" href="index.html" aria-label="Xiaotang27 · 首页">
+        <img class="brand-mark" src="assets/xiaotang27-mark.png" alt="" width="47" height="47" />
       </a>
       <nav class="nav" aria-label="站点导航">
-        <a href="index.html" aria-current="page">主页</a>
+        <a href="index.html" aria-current="page">首页</a>
         <a href="blog.html">文章</a>
         <a href="friends.html">友链</a>
         <a href="post.html?post=about">关于</a>
@@ -30,44 +28,74 @@
   </header>
 
   <main>
-    <div class="wrap">
-      <section class="hero" aria-labelledby="heroTitle">
-        <div class="hero-top">
-          <p class="eyebrow">Xiaotang27 / 个人网站</p>
-          <p class="hero-updated">最近更新 <time id="lastUpdated">—</time></p>
-        </div>
-        <h1 class="hero-title" id="heroTitle">丢掉幻想，<br /><span class="l2">准备斗争<span class="accent">。</span></span></h1>
-      </section>
+    <!-- 主页1：全屏入场 -->
+    <section class="intro" id="intro" aria-labelledby="heroTitle">
+      <div class="intro-stage">
+        <img class="intro-signature" src="assets/handwritten-signature.png" alt="" width="2250" height="610" aria-hidden="true" decoding="async" fetchpriority="high" />
+        <img class="intro-logo" src="assets/xiaotang27-mark.png" alt="" width="2024" height="2024" aria-hidden="true" decoding="async" fetchpriority="high" />
+        <h1 class="intro-slogan" id="heroTitle">丢掉幻想，准备斗争。</h1>
+        <nav class="intro-social" aria-label="在别处找到 Xiaotang27">
+          <a class="intro-action" href="https://github.com/xiaotang27" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <img src="assets/icons/github.svg" alt="" width="24" height="24" />
+          </a>
+          <a class="intro-action" href="https://space.bilibili.com/1473734923" target="_blank" rel="noopener noreferrer" aria-label="哔哩哔哩" title="哔哩哔哩">
+            <img src="assets/icons/bilibili.svg" alt="" width="24" height="24" />
+          </a>
+          <a class="intro-action intro-action--tangible" href="https://tangible.xiaotang27.top" target="_blank" rel="noopener noreferrer" aria-label="TangibleCraft" title="TangibleCraft">
+            <img src="assets/tangible-logo.png" alt="" width="430" height="430" />
+          </a>
+          <a class="intro-action" href="https://modrinth.com/organization/trtimc" target="_blank" rel="noopener noreferrer" aria-label="Modrinth" title="Modrinth">
+            <img src="assets/icons/modrinth.svg" alt="" width="24" height="24" />
+          </a>
+        </nav>
+      </div>
+    </section>
 
-      <div class="home-grid">
-        <section class="contents" id="recent" aria-labelledby="recentTitle">
-          <div class="sec-head">
-            <h2 class="sec-title" id="recentTitle"><span class="sec-no">01</span>最近写的</h2>
-            <a class="sec-link" href="blog.html">全部 <span id="postCount">—</span> 篇 →</a>
+    <!-- 主页2：向下滚动后出现 -->
+    <div class="home-body" id="recent">
+      <div class="content-grid home-grid">
+        <section class="home-recent" aria-labelledby="recentTitle">
+          <div class="rule-head">
+            <h2 class="display-title" id="recentTitle">最近文章</h2>
           </div>
-
           <p class="status" id="status">正在读取文章…</p>
           <noscript><p class="status">文章列表需要 JavaScript 才能读取。</p></noscript>
-          <ol class="index" id="postList"></ol>
+          <ol class="recent-list" id="postList"></ol>
         </section>
 
-        <aside class="rail" aria-label="站点链接与附记">
-          <div class="rail-block">
-            <h2 class="rail-title">在别处</h2>
-            <ul class="outlinks">
-              <li><a href="https://github.com/xiaotang27" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://space.bilibili.com/1473734923" target="_blank" rel="noopener noreferrer">哔哩哔哩<span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://tangible.xiaotang27.top" target="_blank" rel="noopener noreferrer">TangibleCraft<span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://modrinth.com/organization/trtimc" target="_blank" rel="noopener noreferrer">Modrinth<span aria-hidden="true">↗</span></a></li>
+        <aside class="home-side" aria-label="相关链接与高考倒计时">
+          <section class="related" aria-labelledby="relatedTitle">
+            <div class="rule-head">
+              <h2 class="side-heading" id="relatedTitle">相关链接</h2>
+            </div>
+            <ul class="related-list">
+              <li>
+                <a class="related-link" href="https://www.xiaotang27.top/TangsRail-Decoration/" target="_blank" rel="noopener noreferrer">
+                  <span>TangsRail Decoration 文档</span>
+                  <svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="related-link" href="https://bluemap.xiaotang27.top/" target="_blank" rel="noopener noreferrer">
+                  <span>TangibleCraft 在线3D地图</span>
+                  <svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </li>
+              <li>
+                <a class="related-link" href="https://mtrmap.xiaotang27.top/" target="_blank" rel="noopener noreferrer">
+                  <span>TangibleCraft MTR铁路地图</span>
+                  <svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </li>
             </ul>
-          </div>
+          </section>
 
-          <div class="rail-block rail-note">
-            <h2 class="rail-title">附记</h2>
-            <p class="note-kicker">距离 2028 年高考还有</p>
-            <p class="gaokao"><b id="gaokaoDays">—</b><span>天</span></p>
-            <p class="note-fine">2028.06.07 · 09:00</p>
-          </div>
+          <section class="countdown-card" aria-labelledby="countdownLabel">
+            <p class="countdown-title" id="countdownLabel"><span>距离2028.06.07</span><span>还有</span></p>
+            <p class="countdown-number" id="gaokaoDays" aria-live="off">—</p>
+            <p class="countdown-unit">days</p>
+            <p class="countdown-note">2028年普通高等学校招生全国统一考试</p>
+          </section>
         </aside>
       </div>
     </div>
@@ -75,26 +103,30 @@
 
   <footer class="site-foot">
     <div class="foot-in">
-      <p>© <span id="year">2026</span> Xiaotang27 · 保留所有权利 · <a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener">萌ICP备20265735号</a></p>
+      <p class="foot-copy">©2022-2027 Xiaotang27. All rights reserved. 本站包含有AI生成的代码。</p>
+      <p class="foot-icp"><a href="https://icp.gov.moe/?keyword=20265735" target="_blank" rel="noopener noreferrer">萌ICP备20265735号</a></p>
     </div>
   </footer>
 
   <script src="assets/markdown.js?v=1"></script>
   <script>
     (function () {
+      var ARROW = '<svg class="arrow-icon" viewBox="0 0 28 18" width="27" height="18" fill="none" aria-hidden="true"><path d="M1 9h25M18 1l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
       function esc(s) {
         return String(s == null ? '' : s)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-      function dotted(d) { return String(d || '').replace(/-/g, '.'); }
       function lastModifiedDate(res) {
         var lm = res && res.headers && res.headers.get('Last-Modified');
         if (!lm) return '';
         var d = new Date(lm);
         return isNaN(d) ? '' : d.toISOString().slice(0, 10);
       }
-      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function compactWords(n) {
+        return formatWords(n).replace(/\s+/g, '');
+      }
 
       function loadPosts() {
         return fetch('posts/index.json')
@@ -123,21 +155,19 @@
           });
       }
 
-      function entry(p, i) {
-        var tag = (p.tags && p.tags[0]) ? '<span class="sep">/</span><span class="entry-tag">#' + esc(p.tags[0]) + '</span>' : '';
-        return '<li class="entry">' +
+      function entry(p) {
+        var tags = (p.tags || []).map(function (t) { return '#' + esc(t); }).join(' ');
+        var meta = '约' + esc(compactWords(p.words)) + ' / ' + p.readMin + '分钟' + (tags ? ' / ' + tags : '');
+        return '<li class="recent-item">' +
           '<a href="post.html?post=' + encodeURIComponent(p.slug) + '">' +
-            '<span class="entry-no">' + pad(i + 1) + '</span>' +
             '<span class="entry-body">' +
-              '<span class="entry-title">' + esc(p.title || p.slug) + '</span>' +
-              '<span class="entry-sub">' +
-                '<span>' + esc(dotted(p.date || '日期未知')) + '</span>' +
-                '<span class="sep">/</span><span>约 ' + formatWords(p.words) + '</span>' +
-                '<span class="sep">/</span><span>' + p.readMin + ' 分钟</span>' +
-                tag +
+              '<span class="entry-headline">' +
+                '<span class="entry-title">' + esc(p.title || p.slug) + '</span>' +
+                '<time class="entry-date" datetime="' + esc(p.date || '') + '">' + esc(p.date || '日期未知') + '</time>' +
               '</span>' +
+              '<span class="entry-meta">' + meta + '</span>' +
             '</span>' +
-            '<span class="entry-arrow" aria-hidden="true">→</span>' +
+            '<span class="entry-arrow" aria-hidden="true">' + ARROW + '</span>' +
           '</a>' +
         '</li>';
       }
@@ -145,15 +175,7 @@
       loadPosts()
         .then(function (posts) {
           document.getElementById('status').style.display = 'none';
-          document.getElementById('postCount').textContent = posts.length;
           document.getElementById('postList').innerHTML = posts.slice(0, 5).map(entry).join('');
-
-          var latest = posts[0] && posts[0].date;
-          if (latest) {
-            var t = document.getElementById('lastUpdated');
-            t.textContent = dotted(latest);
-            t.setAttribute('datetime', latest);
-          }
         })
         .catch(function (err) {
           var st = document.getElementById('status');
@@ -172,13 +194,11 @@
         tick();
         setInterval(tick, 60000);
       })();
-
-      var yEl = document.getElementById('year');
-      if (yEl) yEl.textContent = new Date().getFullYear();
     })();
   </script>
 
-  <script src="assets/backtop.js?v=1"></script>
-  <script src="assets/search.js?v=1"></script>
+  <script src="assets/home.js?v=1"></script>
+  <script src="assets/transitions.js?v=1"></script>
+  <script src="assets/search.js?v=3"></script>
 </body>
 </html>
